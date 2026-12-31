@@ -1,0 +1,28 @@
+/* Громкие полосы «Всего плана» и «Маршрутов». Краски первой версии, вечером те же, но тише. Белая полоса это сама бумага, вечером она тёмная */
+.po{--ch:#101418}.f-roz{--f:#FF9FC2}.f-svro{--f:#FFB3CF}.f-gol{--f:#A5CFEA}.f-cher{--f:#101418}.f-zhel{--f:#FFC61A}.f-zel{--f:#0B7F56}.f-krem{--f:#FFF1D6}.f-oran{--f:#F26B32}.f-bel{--f:#FFF}.f-ser{--f:#7F97A3}.f-kras{--f:#D8102E}
+.b-cher{--b:#101418}.b-kras{--b:#D8102E}.b-zhel{--b:#FFC61A}.b-bel{--b:#FFF}
+.v .f-roz{--f:#D686A3}.v .f-svro{--f:#D994AF}.v .f-gol{--f:#8BAEC5}.v .f-cher{--f:#07090C}.v .f-zhel{--f:#DBA91C}.v .f-zel{--f:#0C6E4B}.v .f-krem{--f:#DCCFB6}.v .f-oran{--f:#CF5C2C}.v .f-ser{--f:#6F858F}.v .f-kras{--f:#B8122B}.v .f-bel{--f:var(--str);--b:var(--ink)}
+.v .b-kras{--b:#A00B20}.v .b-bel{--b:#F4EBDD}
+.po{position:relative;display:block;margin:0;overflow:hidden;background:var(--f);color:var(--b);text-decoration:none}
+.po>svg{position:absolute;inset:0;display:block;width:100%;height:100%;transition:transform .19s ease-out}
+.po text{font-family:'Sofia Sans Extra Condensed','Arial Narrow',Impact,sans-serif;font-weight:900;fill:var(--b)}.po .ch{fill:var(--ch)}.po .fo{fill:var(--f)}
+.po img{position:absolute;max-width:none}.po i{position:absolute;font:italic 700 5.13cqw/1.08 'Playfair Display',Didot,serif;white-space:nowrap}
+.po i.sb{right:3.6cqw;bottom:3.4cqw;white-space:normal;text-align:right;text-wrap:balance}.po i.pod{left:3.6cqw;bottom:2.6cqw}
+.po:focus-visible{outline-offset:-5px}.po.vyd>svg{transform:scaleY(1.07)}
+/* Полосы делят между собой всю высоту экрана, на низком буквы становятся ниже, но не мельче обычных */
+.gr{display:flex;flex-direction:column}.gr .bh{flex:none}.polosy{flex:1 0 auto;display:flex;flex-direction:column}
+.polosy .po{flex:var(--h) 0 calc(var(--h)*.74cqw);min-height:44px;transition:flex-grow .19s ease-out}.polosy .po.vyd{flex-grow:calc(var(--h)*2.2)}
+.mar h2{margin:0;padding:20px 18px 9px;font:800 16px/1.3 Manrope,sans-serif;color:var(--ink)}.mar h2.skr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+/* Один маршрут */
+.mr-d{margin:14px 18px 4px;font:600 15px/1.45 Manrope,sans-serif;text-wrap:pretty}
+.mr{margin:0;padding:0 18px 34px;list-style:none}.mr li+li{border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.mr .ser{padding:22px 0 8px;font:italic 700 18px/1.3 'Playfair Display',Didot,serif}.mr .ser+li{border-top:0}
+.mr .net{padding:14px 0;font:600 15px/1.4 Manrope,sans-serif;color:var(--sn)}.mr .fin{padding:16px 0 0;font:900 clamp(22px,6.4cqw,28px)/1.15 'Playfair Display',Didot,serif;text-wrap:balance}.mr .fin small{display:block;margin-bottom:5px;font:600 13px/1.3 Manrope,sans-serif;color:var(--sn)}
+.os{display:flex;align-items:center;gap:14px;min-height:20cqw;padding:2cqw 0;color:var(--ink);text-decoration:none}
+.os-t{flex:none;position:relative;display:flex;align-items:center;justify-content:center;width:16cqw;height:16cqw;border-radius:1.4cqw;background:var(--f);overflow:hidden}
+.os-t .ris{display:block;width:12.6cqw;height:12.6cqw}.os-t .ris svg,.os-t .ris img{display:block;width:100%;height:100%;overflow:visible;object-fit:contain}.os-t .zhiv{width:100%;height:100%}.os-t .zhiv img{object-fit:cover}
+.os-i{flex:1}.os-i b{display:block;font:900 clamp(19px,5.6cqw,25px)/1.1 'Playfair Display',Didot,serif;text-wrap:balance}.os-i small{display:block;margin-top:4px;font:600 13.5px/1.3 Manrope,sans-serif;color:var(--sn)}
+.os>i{flex:none;font:800 14px/1 Manrope,sans-serif;color:var(--knt);background:var(--kn);padding:9px 12px;border-radius:20px}
+/* Имя раздела в шапке */
+.rz .vp{display:inline-block;flex:none;white-space:nowrap;font:900 24px/1 'Playfair Display',Didot,serif}.rz .vp small{font:700 .6em/1 Manrope,sans-serif;margin-left:.1em}.rz .vp.dv small{display:block;margin:.22em 0 0;font-size:.62em}
+.rz small{display:block;font:900 clamp(24px,7.6cqw,34px)/1.12 'Playfair Display',Didot,serif}

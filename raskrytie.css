@@ -1,0 +1,54 @@
+/* Раскрытие раздела «Одна папка», выбор пользователя 31.12.2026: подтема это папка, темы это карточки в ней.
+   Все правила внутри .nz и .pap, статей они не касаются. Остальные виды проб 10, 12 и 13 лежат в Git, 5300b123 */
+:is(.nz,.os) svg .a{fill:var(--b)}:is(.nz,.os) svg .c{fill:color-mix(in srgb,var(--b) 34%,var(--f))}:is(.nz,.os) svg .e{fill:var(--m)}:is(.nz,.os) svg .w{fill:#FFFBF1}:is(.nz,.os) svg .f{fill:var(--f)}:is(.nz,.os) svg .k{fill:#10151C}:is(.nz,.os) svg .n{fill:var(--kn)}:is(.nz,.os) svg .y{fill:#E9B93F}
+:is(.nz,.os) svg [class^=l]{fill:none}:is(.nz,.os) svg .la{stroke:var(--b)}:is(.nz,.os) svg .lc{stroke:color-mix(in srgb,var(--b) 34%,var(--f))}:is(.nz,.os) svg .le{stroke:var(--m)}:is(.nz,.os) svg .lw{stroke:#FFFBF1}:is(.nz,.os) svg .lf{stroke:var(--f)}:is(.nz,.os) svg .lk{stroke:#10151C}:is(.nz,.os) svg .ln{stroke:var(--kn)}:is(.nz,.os) svg .ly{stroke:#E9B93F}
+:is(.nz,.os) .bukva text{font:900 104px 'Playfair Display',Didot,serif;fill:color-mix(in srgb,var(--b) 45%,var(--f))}
+
+/* Экран: шапка, полоска подтем, лента */
+.nz{display:flex;flex-direction:column;overflow:hidden;background:var(--str);color:var(--ink)}
+.nz .nh{flex:none;position:relative;z-index:2;padding:0 18px 4px}.nz .nh .verh{padding:0;height:44px}
+.nz .nh .zag{display:flex;margin:0;min-height:34px}.nz .rz .vp{font-size:clamp(25px,7.8cqw,34px)}.nz .rz .vp.dv{font-size:27px}.nz .rz .vp small{display:inline;margin:0;font:900 .72em/1 'Playfair Display',Didot,serif}.nz .rz .vp.dv small{display:block;margin-top:.12em}
+.nz .pag{display:flex;gap:4px;margin-top:2px}.nz .pag button{flex:1 1 0;height:26px;padding:10px 0;background:var(--b) content-box;opacity:.42;transition:flex-grow .25s,opacity .25s}.nz .pag button{position:relative}.nz .pag button::before{content:"";position:absolute;inset:-9px -2px} /* пальцу 44 точки, глазу тонкая полоска */
+.nz .pag [aria-current]{flex-grow:3.2;opacity:1;padding:8px 0}
+.nz .lenta{position:relative;isolation:isolate;flex:1;min-height:0;display:flex;gap:2.4cqw;padding:0 5cqw;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.nz .lenta::-webkit-scrollbar,.nz .str::-webkit-scrollbar,.nz .pole::-webkit-scrollbar{display:none}
+.nz .str{position:relative;flex:0 0 90cqw;scroll-snap-align:center;display:flex;flex-direction:column;overflow:hidden auto;padding:6px 0 14px;color:var(--m);scrollbar-width:none}
+.nz .str h2{flex:none;margin:0 0 9px;font:900 clamp(29px,9cqw,42px)/1 'Playfair Display',Didot,serif;color:var(--b);text-wrap:balance}
+.nz .pole{position:relative;flex:1 0 auto}
+.nz .kt{display:block;position:relative;margin:0;padding:0;border:0;color:var(--b);text-align:left;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.nz .kt:active{filter:brightness(.95)}.nz .ris{display:block}.nz .ris svg,.nz .ris img{display:block;width:100%;height:100%;overflow:visible}.nz .ris img{object-fit:cover;object-position:50% 0}
+.nz .kt b{font:900 19px/1.04 'Playfair Display',Didot,serif}.nz .kt b{--lin:2;z-index:3;text-wrap:balance}
+.nz h2:focus{outline:none}.nz .kt:focus-visible{outline:3px solid var(--kn);outline-offset:2px}
+
+/* Папка. Сзади темнее, спереди на сплошном цвете крупно имя подтемы. --pc краска папки, --pl её буквы, --zad задняя стенка */
+.pap .str{--pl:var(--f);--pc:var(--b);--zad:color-mix(in srgb,var(--b) 74%,#0B1424);padding:0;background:linear-gradient(180deg,transparent 34%,var(--zad) 0);border-radius:0 0 3cqw 3cqw}
+.pap .str h2{order:2;position:sticky;bottom:0;z-index:20;margin:-2cqw 0 0;padding:5cqw 5cqw 5.4cqw;border-radius:2.6cqw 2.6cqw 0 0;background:var(--pc);color:var(--pl);box-shadow:0 -5px 12px rgb(8 12 20/.28)}
+/* Карточки. Раскладку считает razlozhit(): --kol сколько в ряд, --sh шаг ряда, --vk высота карточки, --ri рисунок.
+   На низком экране ряды заходят друг за друга, на высоком расходятся */
+.pap .pole{display:grid;align-content:start;grid-template-columns:repeat(var(--kol,3),1fr);grid-auto-rows:var(--sh,31cqw);gap:0 1.6cqw;padding:2.4cqw 3cqw 3.4cqw}
+/* align-items задан прямо: у кнопок в Safari своё значение, содержимое сжимается к левому краю */
+.pap .kt{display:flex;flex-direction:column;align-items:stretch;height:var(--vk,41cqw);padding:2.2cqw 1.6cqw 0;border-radius:1.4cqw;background:var(--f);box-shadow:0 -1px 6px rgb(8 12 20/.26);transform:translateY(var(--sm,0px)) rotate(var(--u,0deg))}
+.pap .kt b{max-width:100%;font:900 clamp(18px,5.4cqw,25px)/.96 'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;text-align:center}.pap .dl b{--lin:3}.pap .kt.dd b{font-size:clamp(16px,4.7cqw,22px)}
+.pap .dva .kt b{font-size:clamp(22px,7.4cqw,34px)}
+.pap .kt .ris{--r:min(var(--rm),var(--sh) - var(--ln,1)*var(--st,5.2cqw) - 5.4cqw,var(--ri)*1.25);flex:none;width:var(--r);height:var(--r);margin:1.8cqw auto 0}.pap .dva{--st:7cqw}
+.pap .snim img{object-fit:contain;object-position:50% 50%}.pap .kt .levo{margin-left:-1.6cqw}.pap .levo img{object-position:0 0}
+
+.pap .kt .zhiv{flex:1 1 0;min-height:0;width:auto;height:auto;margin:1.6cqw -1.6cqw 0;border-radius:0 0 1.4cqw 1.4cqw;overflow:hidden}.pap .zhiv img{object-fit:cover;object-position:24% 50%} /* картина занимает весь низ карточки */
+.pap .est::before{content:"";position:absolute;right:3cqw;bottom:100%;width:4.6cqw;height:2cqw;margin-bottom:-.3px;border-radius:.7cqw .7cqw 0 0;background:var(--kn)} /* красный язычок: статья уже написана */
+
+/* Открытая тема: карточка вынута из папки, спереди стенка с именем подтемы. om картинка с именем, ox слова */
+.nz .ot{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;overflow:hidden auto;background:var(--f);color:var(--m);scrollbar-width:none}
+.nz .oz{flex:none;align-self:flex-start;min-height:44px;padding:0 18px;font:700 .9375rem/1.2 Manrope,sans-serif;color:inherit;position:relative;z-index:4}
+.nz .ol{position:relative;flex:1 0 auto;display:flex;flex-direction:column;padding:0 4.6cqw 16px}.nz .om{position:relative;flex:1 0 auto;display:flex;flex-direction:column}
+.nz .ot h2{margin:4px 0 2.4cqw;position:relative;z-index:1}.nz .ot .ris{position:relative;z-index:2;width:min(72cqw,43cqh);height:min(72cqw,43cqh);margin:auto}
+.nz .ox{position:relative;margin-top:auto;padding-top:14px}.nz .ox p{margin:0}.nz .o1{font:900 clamp(24px,7cqw,33px)/1.08 'Playfair Display',Didot,serif;color:var(--b);text-wrap:balance}.nz .ox .o2{margin-top:8px;font:italic 700 clamp(17px,4.9cqw,21px)/1.28 'Playfair Display',Didot,serif}
+.nz .o3 span{white-space:nowrap}.nz .o3{flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font:600 15px/1.25 Manrope,sans-serif}.nz .o3 .btn{flex:none;margin:0;font-size:15px;padding:6px 18px}
+.nz .d3{display:none}
+.pap .ot{background:var(--str)}.pap .ot .oz{color:var(--ink)}
+.pap .ol{margin:0 5cqw 5px;padding:3cqw 4cqw 22cqw;background:var(--f);border-radius:1.4cqw 1.4cqw 0 0;box-shadow:0 0 12px rgb(8 12 20/.26);transform:rotate(-1.2deg)}
+.pap .d3{display:flex;align-items:center;position:sticky;bottom:0;z-index:3;flex:none;height:18cqw;margin-top:-18cqw;padding:0 6cqw;border-radius:2.6cqw 2.6cqw 0 0;background:var(--b);color:var(--f);box-shadow:0 -4px 10px rgb(8 12 20/.28);font:900 clamp(24px,7.4cqw,34px)/1 'Playfair Display',Didot,serif}.pap .d3::after{content:attr(data-im)}
+.pap .ot .ris{width:min(74cqw,38cqh);height:min(74cqw,38cqh)}
+/* тесно: низкий экран или длинное название */
+.pap .tesn .ol{padding:2cqw 4cqw 17cqw}.pap .tesn .d3{height:14cqw;margin-top:-14cqw;font-size:clamp(20px,6cqw,28px)}.pap .d3.dm{font-size:clamp(19px,5.8cqw,27px)}.pap .tesn .d3.dm{font-size:clamp(17px,4.9cqw,23px)}.pap .tesn h2{margin-bottom:1.6cqw}.pap .tesn .o1{font-size:clamp(20px,5.9cqw,28px)}.pap .tesn .ox{padding-top:8px}.pap .tesn .ox .o2{margin-top:5px;font-size:clamp(16px,4.4cqw,19px);line-height:1.2}.pap .tesn .o3{margin-top:8px}
+.pap .tes2 h2{width:74%}.pap .tes2 .o1{font-size:clamp(18px,5.1cqw,24px)}
+@media (prefers-reduced-motion:reduce){.nz *{animation:none!important;transition:none!important}}

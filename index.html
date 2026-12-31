@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Эрудиция: проба на телефоне</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair:ital,opsz,wght@0,5..1200,400;1,5..1200,400&family=Playfair+Display:ital,wght@0,900;1,700&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap">
+<link rel="stylesheet" href="proba.css">
+<link rel="stylesheet" href="raskrytie.css">
+<link rel="stylesheet" href="plan.css">
+</head>
+<body>
+<div id="app" class="zhdem">
+  <section class="ekran obl" id="e-seg" aria-label="Сегодня"></section>
+  <section class="ekran obl" id="e-obl" aria-label="Обложка"></section>
+  <section class="ekran stat" id="e-stat" aria-label="Статья">
+    <div class="bfon"></div>
+    <header class="shapka"><button type="button" class="nazad"></button><button type="button" class="ost" data-d="proba" aria-label="Свет и буквы"></button><i class="linia"></i></header>
+  </section>
+  <section class="ekran prok k-str" id="e-bib" aria-label="Библиотека"></section>
+  <section class="ekran prok" id="e-raz" aria-label="Раздел"></section>
+  <section class="ekran prok k-str" id="e-mar" aria-label="Маршрут"></section>
+  <section class="ekran prok" id="e-muz" aria-label="Музыка"></section>
+  <section class="ekran prok" id="e-mes" aria-label="Месяц музыки"></section>
+  <section class="ekran prok" id="e-mast" aria-label="Мастерская"></section>
+  <section class="ekran prok" id="e-dnev" aria-label="Дневник"></section>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#segodnya">Сегодня</a><a href="#biblioteka">Библиотека</a><a href="#muzyka">Музыка</a><a href="#masterskaya">Мастерская</a><a href="#dnevnik">Дневник</a>
+  </nav>
+  <dialog class="sh" id="sh" aria-label="Окно"><button type="button" class="zakr" data-d="zakr" aria-label="Закрыть">×</button><div id="sh-v" tabindex="-1" autofocus></div></dialog>
+  <dialog class="foto" id="foto" aria-label="Картинка крупно"><div class="foto-v"><img alt=""></div><button type="button" data-d="foto-zakr">Закрыть</button><button type="button" data-d="foto-kr">Крупнее</button></dialog>
+  <noscript><p style="padding:20px">Эта проба работает только с включённым JavaScript.</p></noscript>
+</div>
+<script src="dannye.js"></script>
+<script src="risunki.js"></script>
+<script src="ris/detali.js"></script>
+<script src="ris/1.js"></script>
+<script src="ris/2.js"></script>
+<script src="ris/3.js"></script>
+<script src="ris/5.js"></script>
+<script src="ris/6.js"></script>
+<script src="ris/7.js"></script>
+<script src="ris/8.js"></script>
+<script src="ris/9.js"></script>
+<script src="ris/10.js"></script>
+<script src="raskrytie.js"></script>
+<script src="marsh-dannye.js"></script>
+<script src="plan.js"></script>
+<script src="proba.js"></script>
+</body>
+</html>
