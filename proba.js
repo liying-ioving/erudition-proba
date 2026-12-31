@@ -114,10 +114,11 @@ function raskl(s){
 /* Статья целиком. Уроки новых статей: у картинки может быть второй снимок, круг с подсказкой или пустой лист для записи по памяти */
 const golyy=t=>esc(t.replace(/<[^>]+>/g,''));
 const snimok=(x,alt,j,vn='')=>`<div class="ram"${j?' hidden':''}><img src="images/${x.n}" alt="${esc(alt)}" width="${x.w}" height="${x.h}" data-foto>${vn}</div>`;
+const abz=t=>{const i=t.indexOf('<blockquote'); return i<0?`<p>${t}</p>`:`<p>${t.slice(0,i)}</p>${t.slice(i)}`}; /* стихи в рамке стоят после абзаца, а не внутри него */
 function urok(s,L,id){
   const im=s.imgs||[], kr=L.ring?`<i class="kolco" style="left:${L.ring[0]}%;top:${L.ring[1]}%;width:${L.ring[2]}%"></i>`:'', zap=hran.get('pamyat-'+id,'');
   return `<div class="urok"${L.memo?' data-list="1"':''}><p class="met">${L.k}</p><p class="vp">${s.q}</p>${im.length?`<figure>${im.map((x,j)=>snimok(x,L.alt?.[j]||x.c.replace(/<[^>]+>/g,''),j,kr)).join('')}${L.memo?`<textarea class="pole-t pam" hidden data-pam="${id}" aria-label="Что запомнилось?" placeholder="Что запомнилось? Можно записать здесь, можно на бумаге.">${esc(zap)}</textarea>`:im.map((x,j)=>`<figcaption${j?' hidden':''}>${x.c}</figcaption>`).join('')}</figure>`:''}${L.turn?`<button type="button" class="btn" data-d="povorot" data-a="${esc(L.turn[0])}" data-b="${esc(L.turn[1])}">${L.turn[0]}</button>`:''}${L.memo?`<p class="zapomn">${esc(zap)}</p>`:''}
-  <details><summary>${L.open}</summary><p>${s.a}</p>${L.memo?`<p class="kred">${im[0].c}</p>`:''}${im.length?`<p class="kred">${im.map(x=>x.cr).join(' · ')}</p>`:''}</details></div>`;
+  <details><summary>${L.open}</summary>${abz(s.a)}${L.memo?`<p class="kred">${im[0].c}</p>`:''}${im.length?`<p class="kred">${im.map(x=>x.cr).join(' · ')}</p>`:''}</details></div>`;
 }
 /* Остановки прежних статей: те же слова, что в приложении, когда статья открыта целиком */
 const STL={predict:'прогноз',apply:'примените',link:'свяжите части',own:'своими словами',compare:'сравните',look:'сначала посмотрите',sort:'разложите'};
